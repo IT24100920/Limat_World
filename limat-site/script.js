@@ -96,6 +96,41 @@
     co.observe(el);
   });
 
+  // W-D4-A: validate locally; never imply delivery without a configured provider.
+  var enquiry = document.getElementById('enquiry-form');
+  if (enquiry) {
+    enquiry.noValidate = true;
+    document.getElementById('send-enquiry').disabled = false;
+    var requiredFields = ['name', 'email', 'message'];
+    function validateField(id) {
+      var field = document.getElementById(id);
+      var error = !field.value.trim() ? 'Please enter your ' + (id === 'name' ? 'name' : id === 'email' ? 'email address' : 'message') + '.' : '';
+      if (!error && id === 'email' && field.validity.typeMismatch) error = 'Please enter a valid email address, such as name@example.com.';
+      document.getElementById(id + '-error').textContent = error;
+      if (error) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+      return !error;
+    }
+    requiredFields.forEach(function (id) {
+      document.getElementById(id).addEventListener('input', function () {
+        if (this.hasAttribute('aria-invalid')) validateField(id);
+        document.getElementById('enquiry-status').textContent = '';
+      });
+    });
+    enquiry.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var invalid = requiredFields.filter(function (id) { return !validateField(id); });
+      var status = document.getElementById('enquiry-status');
+      if (invalid.length) {
+        status.textContent = 'Please correct the highlighted fields. Your enquiry has not been sent.';
+        document.getElementById(invalid[0]).focus();
+        return;
+      }
+      status.textContent = 'Online submission is currently unavailable. Your enquiry has not been sent. Please email limatworldweb@gmail.com using the email link above. Your input has been kept.';
+      status.focus();
+    });
+  }
+
   // Footer year
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
