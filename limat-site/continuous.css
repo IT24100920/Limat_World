@@ -1,0 +1,16 @@
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height, 104px); }
+body { margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+.site-header { position: sticky; top: 0; z-index: 100; }
+.site-header .nv { position: static; }
+.page-section { display: flow-root; scroll-margin-top: 0; }
+.page-section [id] { scroll-margin-top: 16px; }
+.site-header a[aria-current="location"] { border-bottom: 3px solid #f4c15d; }
+.continuous-page .skip { position: absolute; top: -80px; left: 12px; z-index: 200; background: #173765; color: white; padding: 12px; }
+.continuous-page .skip:focus { top: 12px; }
+.continuous-page .theme-toggle { right: auto; left: 16px; }
+@media (max-width: 900px) {
+  .site-header .nv nav { max-height: calc(100dvh - var(--header-height, 90px)); overflow-y: auto; }
+  .site-header .nv nav a[aria-current="location"] { border-bottom: 1px solid var(--line); box-shadow: inset 4px 0 0 #f4c15d; background: var(--ice); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

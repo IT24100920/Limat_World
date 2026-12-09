@@ -47,11 +47,13 @@
   }
 
   // Header shadow, progress bar and back-to-top button
-  var bar = document.createElement('div'); bar.className = 'pb'; document.body.appendChild(bar);
+  var pageTools = document.getElementById('page-tools') || document.body;
+  var bar = document.createElement('div'); bar.className = 'pb'; pageTools.appendChild(bar);
   var top = document.createElement('button'); top.className = 'top'; top.type = 'button'; top.setAttribute('aria-label', 'Back to top');
   top.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
   top.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
-  document.body.appendChild(top);
+  var contactFooterBottom = document.querySelector('.contact-page .contact-footer .footer-bottom');
+  (contactFooterBottom || pageTools).appendChild(top);
   function onScroll() {
     var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
     if (header) header.classList.toggle('sc', y > 10);

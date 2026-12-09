@@ -27,24 +27,25 @@
 
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="contact-footer.css">
 </head>
 <body class="contact-page">
 <a class="skip" href="#main">Skip to main content</a>
 <header class="nv">
     <div class="w">
       <a class="lg" href="index.html">
-        <img src="logo/logo-140.png" srcset="logo/logo-140.png 1x, logo/logo-280.png 2x" width="140" height="61" alt="LimaT World – Home">
+        <img src="logo/logo-140.png" srcset="logo/logo-140.png 1x, logo/logo-280.png 2x" width="140" height="61" alt="LimaT World â€“ Home">
       </a>
       <nav id="site-nav" aria-label="Main">
         <a href="index.html">Home</a>
-        <span class="nav-unavailable" aria-disabled="true" title="Page coming soon">About</span>
-        <span class="nav-unavailable" aria-disabled="true" title="Page coming soon">Services</span>
-        <span class="nav-unavailable" aria-disabled="true" title="Page coming soon">Portfolio</span>
-        <span class="nav-unavailable" aria-disabled="true" title="Page coming soon">Careers</span>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="careers.html">Careers</a>
         <a href="contact.html" aria-current="page">Contact</a>
-        <a class="bt nav-cta" href="#enquiry">Let’s Talk</a>
+        <a class="bt nav-cta" href="contact.html#enquiry">Let&rsquo;s Talk</a>
       </nav>
-      <a class="bt" href="#enquiry">Let’s Talk</a>
+      <a class="bt" href="contact.html#enquiry">Let’s Talk</a>
       <button class="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="#173765" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -53,6 +54,7 @@
 <main id="main">
 <section class="contact-hero"><div class="w"><div class="ey">Contact LimaT World</div><h1>Let&rsquo;s Build Something Together</h1><p>Tell us about your project or ask for a quote. We&rsquo;d love to hear from you.</p></div></section>
 <div class="w contact-layout">
+<figure class="contact-image"><img src="banners/contact_image.png" alt="LimaT World contact illustration with the message Get in Touch"></figure>
 <section class="contact-panel" aria-labelledby="enquiry-heading" id="enquiry" tabindex="-1">
 <h2 class="ul" id="enquiry-heading">Send an Enquiry</h2>
 <p class="form-note">Name, Email and Message are required.</p>
@@ -69,31 +71,60 @@
 <button class="bt" id="send-enquiry" type="submit" disabled>Send Enquiry</button>
 <noscript><p>Please email us directly. Online submission is unavailable.</p></noscript>
 </form></section>
-<aside class="contact-aside" aria-label="Contact details and location">
-<section class="contact-panel"><h2 class="ul">Contact Details</h2><dl class="contact-details">
-<dt>Location</dt><dd>Kilinochchi, Sri Lanka</dd>
-<dt>Phone</dt><dd><a href="tel:+94776668902">077 666 8902</a></dd>
-<dt>Email</dt><dd><a href="mailto:limatworldweb@gmail.com">limatworldweb@gmail.com</a></dd>
-<dt>Working hours</dt><dd>9:00 AM&ndash;6:00 PM</dd>
-</dl><nav class="contact-social" aria-label="Social media"><a href="https://www.instagram.com/limatworld_/">Instagram</a><a href="https://www.linkedin.com/company/limat-world/">LinkedIn</a><a href="https://www.facebook.com/share/16TWy8owZFZ/?mibextid=wwXIfr">Facebook</a></nav></section>
-<section class="contact-panel map-panel"><h2 class="ul">Find Us</h2><p>Kilinochchi, Sri Lanka</p><a class="bo" href="https://share.google/LtdHjon65BYCEO0QK">Open in Google Maps</a></section>
-</aside></div>
-<section class="gl dk"><div class="w"><div class="box one"><div class="tx"><h2>Let’s Talk</h2><p>Tell us about your project.</p><a class="bt" href="#enquiry">Send an Enquiry</a></div></div></div></section>
-</main><footer class="fo">
+</div>
+<section class="gl dk contact-cta"><div class="w"><div class="box one"><div class="tx"><h2>Let’s Talk</h2><p>Tell us about your project.</p><a class="bt" href="#enquiry">Send an Enquiry</a></div></div></div></section>
+</main><footer class="fo contact-footer" id="reach-us">
     <div class="fo-nav">
       <div class="w">
-        <nav aria-label="Footer">
-        <a href="index.html">Home</a>
-        <span class="nav-unavailable" aria-disabled="true" title="Page coming soon">Services</span>
-        <span class="nav-unavailable" aria-disabled="true" title="Page coming soon">Portfolio</span>
-        <span class="nav-unavailable" aria-disabled="true" title="Page coming soon">Careers</span>
-        <span class="nav-unavailable" aria-disabled="true" title="Page coming soon">About</span>
-        <a href="contact.html" aria-current="page">Contact</a>
-        </nav>
+        <section class="footer-company" aria-label="LimaT World">
+          <a class="footer-brand" href="index.html" aria-label="LimaT World home">
+            <img src="logo/logo-280.png" width="180" height="78" alt="LimaT World">
+          </a>
+          <p class="footer-description">LimaT World builds modern websites, mobile apps and custom software that help businesses grow.</p>
+        </section>
+        <section class="footer-quick-links" aria-labelledby="quick-links-heading">
+          <h2 id="quick-links-heading">Quick Links</h2>
+          <nav aria-label="Quick links"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="careers.html">Careers</a></li></ul></nav>
+        </section>
+        <section class="footer-reach" aria-labelledby="reach-us-heading">
+          <h2 id="reach-us-heading">Reach Us</h2>
+          <address>
+            <a class="reach-row" href="mailto:limatworldweb@gmail.com">
+              <span class="reach-icon"><img src="icons/mail.svg" width="24" height="24" alt=""></span>
+              <span><span class="reach-label">Email</span>limatworldweb@gmail.com</span>
+            </a>
+            <a class="reach-row" href="tel:+94776668902">
+              <span class="reach-icon"><img src="icons/phone-call.svg" width="24" height="24" alt=""></span>
+              <span><span class="reach-label">Phone</span>077 666 8902</span>
+            </a>
+            <div class="reach-row reach-location">
+              <span class="reach-icon"><img src="icons/location.svg" width="24" height="24" alt=""></span>
+              <span><span class="reach-label">Office location</span>Kilinochchi, Sri Lanka</span>
+            </div>
+            <a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kilinochchi%2C%20Sri%20Lanka">Open in Google Maps</a>
+          </address>
+        </section>
+        <section class="footer-follow" aria-labelledby="follow-us-heading">
+          <h2 id="follow-us-heading">Follow Us</h2>
+          <div class="footer-social" role="group" aria-label="Social media">
+          <a href="https://www.instagram.com/limatworld_/">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a href="https://www.linkedin.com/company/limat-world/">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8v-4.64c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.72H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58 4.51v5.26Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://www.facebook.com/share/16TWy8owZFZ/?mibextid=wwXIfr">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.03 1.79-4.7 4.53-4.7 1.31 0 2.69.23 2.69.23v2.97h-1.52c-1.49 0-1.96.93-1.96 1.88v2.28h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z"/></svg>
+            <span>Facebook</span>
+          </a>
+          </div>
+        </section>
       </div>
     </div>
-    <div class="w">
-      <span>© <span id="year">2026</span> LimaT World</span>
+    <div class="w footer-bottom">
+      <span>Â© <span id="year">2026</span> LimaT World</span>
       <span>Your Vision, Our Digital Innovation.</span>
     </div>
   </footer>

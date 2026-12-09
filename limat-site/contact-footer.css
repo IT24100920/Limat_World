@@ -1,0 +1,86 @@
+/* Contact page footer layout. */
+.contact-page .contact-footer { border-top: 3px solid var(--gold); }
+.contact-page .contact-footer .fo-nav > .w {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding: 56px 24px 40px;
+}
+.contact-page .footer-company { grid-column: 1; grid-row: 1; min-width: 0; }
+.contact-page .contact-footer .footer-brand { display: inline-flex; }
+.contact-page .footer-brand img { display: block; width: auto; height: 72px; max-width: 100%; }
+.contact-page .footer-description { max-width: 300px; margin: 18px 0 0; color: #c6d5e8; line-height: 1.7; }
+.contact-page .footer-quick-links { grid-column: 2; grid-row: 1; }
+.contact-page .footer-reach { grid-column: 3; grid-row: 1; min-width: 0; }
+.contact-page .footer-follow { grid-column: 4; grid-row: 1; min-width: 0; }
+.contact-page .footer-quick-links h2,
+.contact-page .footer-reach h2,
+.contact-page .footer-follow h2 {
+  margin: 0 0 22px;
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 700;
+}
+.contact-page .footer-quick-links h2::after,
+.contact-page .footer-reach h2::after,
+.contact-page .footer-follow h2::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin-top: 10px;
+  background: var(--gold);
+}
+.contact-page .footer-quick-links nav ul { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.contact-page .footer-quick-links a { color: #c6d5e8; }
+.contact-page .footer-reach address { display: grid; gap: 18px; font-style: normal; }
+.contact-page .contact-footer .reach-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.contact-page .reach-icon { display: grid; place-items: center; width: 44px; height: 44px; background: var(--ice); border-radius: 12px; }
+.contact-page .reach-icon img { display: block; }
+.contact-page .reach-label { display: block; color: var(--white); font-size: 13px; font-weight: 700; }
+.contact-page .footer-map-link { display: flex; align-items: center; min-height: 24px; margin: 20px 0 0; color: var(--white); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.contact-page .footer-social { display: flex; flex-direction: column; align-items: stretch; gap: 18px; min-width: 0; }
+.contact-page .footer-social a { display: flex; align-items: center; gap: 14px; min-height: 44px; color: var(--white); font-size: 15px; }
+.contact-page .footer-social svg { box-sizing: content-box; width: 24px; height: 24px; padding: 10px; flex: none; color: var(--navy); background: var(--ice); border-radius: 12px; }
+.contact-page .footer-social a:hover,
+.contact-page .footer-quick-links a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+.contact-page .contact-footer .footer-bottom {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding: 20px max(24px, calc((100% - 1200px) / 2));
+  border-top: 1px solid rgba(255,255,255,.14);
+  align-items: center;
+}
+.contact-page .footer-bottom .top { position: static; order: 3; flex: 0 0 40px; width: 40px; height: 40px; padding: 0; opacity: 1; visibility: visible; transform: none; }
+.contact-page .footer-bottom .top svg { width: 20px; height: 20px; }
+.contact-page .contact-footer a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+@media (max-width: 960px) {
+  .contact-page .contact-footer .fo-nav > .w { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; padding: 44px 24px 36px; }
+  .contact-page .footer-company { grid-column: 1; grid-row: 1; }
+  .contact-page .footer-quick-links { grid-column: 2; grid-row: 1; }
+  .contact-page .footer-reach { grid-column: 1; grid-row: 2; }
+  .contact-page .footer-follow { grid-column: 2; grid-row: 2; }
+}
+@media (max-width: 600px) {
+  .contact-page .contact-footer .fo-nav > .w { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 36px 24px 32px; }
+  .contact-page .footer-company,
+  .contact-page .footer-quick-links,
+  .contact-page .footer-reach,
+  .contact-page .footer-follow { grid-column: 1; grid-row: auto; }
+  .contact-page .contact-footer .footer-bottom { justify-content: center; text-align: center; flex-direction: column; padding: 20px 24px; }
+  .contact-page .contact-footer .footer-bottom .top { order: 0; }
+}
