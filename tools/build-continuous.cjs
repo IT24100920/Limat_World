@@ -28,7 +28,9 @@ let output = home.replace(/<main\b[^>]*>[\s\S]*?<\/main>/, `<main id="main">\n${
 output = output.replace('class="home-page"', 'class="continuous-page"');
 output = output.replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="continuous-designs.css">\n  <link rel="stylesheet" href="continuous.css">');
 output = output.replace(/(<header class="nv">[\s\S]*?<\/header>)/, '<div class="site-header thulaxshi-design home-page">$1</div>');
-output = output.replace(/(<footer class="fo"[^>]*>[\s\S]*?<\/footer>)/, (_,footer)=>`<div class="thulaxshi-design home-page">${footer.replace(' id="contact"','')}</div>`);
+const contactFooter = read('contact.html').match(/<footer class="fo contact-footer"[^>]*>[\s\S]*?<\/footer>/)[0];
+output = output.replace(/<footer class="fo"[^>]*>[\s\S]*?<\/footer>/, `<div class="thulaxshi-design contact-page">${contactFooter}</div>`);
+output = output.replace('<link rel="stylesheet" href="continuous.css">', '<link rel="stylesheet" href="continuous.css">\n  <link rel="stylesheet" href="contact-footer.css">');
 const themeButton = read('services.html').match(/<button class="theme-toggle"[\s\S]*?<\/button>/)[0];
 output = output.replace('<script src="script.js"></script>', `<div id="page-tools" class="thulaxshi-design"></div>\n<div class="nishana-design">${themeButton}</div>\n<script src="script.js"></script>\n<script src="nishana/modules.js"></script>\n<script src="continuous.js"></script>`);
 output = anchors(output);
