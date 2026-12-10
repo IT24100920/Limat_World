@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "busboy": "^1",
+    "nodemailer": "^6"
+  }
+}

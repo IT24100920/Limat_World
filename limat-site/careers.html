@@ -37,7 +37,13 @@
         <a class="bt nav-cta" href="contact.html#enquiry">Let&rsquo;s Talk</a>
       </nav>
       <a class="bt" href="contact.html#enquiry">Let&rsquo;s Talk</a>
-      <button class="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <span class="theme-toggle-track" aria-hidden="true">
+    <span class="theme-toggle-thumb"></span>
+    <svg class="theme-icon theme-icon-sun" data-theme-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg class="theme-icon theme-icon-moon" data-theme-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8 8.8 8.8 0 1 0 20.2 15.2Z"/></svg>
+  </span>
+</button>      <button class="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="#173765" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
@@ -122,16 +128,14 @@
           </div>
         </div>
         <div class="application-form-wrap">
-          <!-- A static page cannot store submissions. Connect a service such as Formspree or EmailJS before accepting applications; file uploads require that service’s file-upload feature. -->
-          <form class="career-form" data-endpoint="" novalidate>
-            <div class="hp-field" aria-hidden="true"><label for="company-website">Company website</label><input id="company-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
-            <div class="form-field"><label for="applicant-name">Name <span aria-hidden="true">*</span></label><input id="applicant-name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><p class="form-error" id="name-error" aria-live="polite"></p></div>
-            <div class="form-field"><label for="applicant-email">Email <span aria-hidden="true">*</span></label><input id="applicant-email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="form-error" id="email-error" aria-live="polite"></p></div>
-            <div class="form-field"><label for="applicant-phone">Phone</label><input id="applicant-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error"><p class="form-error" id="phone-error" aria-live="polite"></p></div>
-            <div class="form-field"><label for="applicant-area">Position or area</label><select id="applicant-area" name="position"><option value="">Choose an area (optional)</option><option>Web development</option><option>UI/UX design</option><option>Digital marketing</option><option>Other</option></select></div>
-            <div class="form-field"><label for="applicant-message">Short message <span aria-hidden="true">*</span></label><textarea id="applicant-message" name="message" rows="5" required aria-describedby="message-error"></textarea><p class="form-error" id="message-error" aria-live="polite"></p></div>
-            <div class="form-field"><label for="applicant-cv">CV upload (optional, PDF or Word, up to 5 MB)</label><input id="applicant-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="cv-error"><p class="form-error" id="cv-error" aria-live="polite"></p></div>
-            <p class="form-notice">This application form is not connected yet. Your information will not be sent until a submission service or careers email is configured.</p>
+          <form class="career-form" data-form="careers" novalidate>
+            <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="form-field"><label for="applicant-name">Name <span class="required-marker" aria-hidden="true">*</span></label><input id="applicant-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error"><p class="form-error" id="name-error" aria-live="polite"></p></div>
+            <div class="form-field"><label for="applicant-email">Email <span class="required-marker" aria-hidden="true">*</span></label><input id="applicant-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error"><p class="form-error" id="email-error" aria-live="polite"></p></div>
+            <div class="form-field"><label for="applicant-phone">Phone</label><input id="applicant-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" title="Enter a valid phone number, or leave this field blank." aria-describedby="phone-error"><p class="form-error" id="phone-error" aria-live="polite"></p></div>
+            <div class="form-field"><label for="applicant-area">Position or area</label><select id="applicant-area" name="position"><option value="">Choose an area</option><option>Web development</option><option>UI/UX design</option><option>Digital marketing</option><option>Other</option></select></div>
+            <div class="form-field"><label for="applicant-message">Short message</label><textarea id="applicant-message" name="message" rows="5"></textarea></div>
+            <div class="form-field"><label for="applicant-cv">CV upload (PDF or Word, up to 4 MB)</label><input id="applicant-cv" name="cv" type="file" accept=".pdf,.doc,.docx" aria-describedby="cv-error"><p class="form-error" id="cv-error" aria-live="polite"></p></div>
             <button class="bt submit-application" type="submit">Submit application</button>
             <p class="form-status" data-form-status role="status" aria-live="polite"></p>
           </form>
@@ -163,11 +167,7 @@
         </nav></div></div>
     <div class="w"><span>© <span id="year">2026</span> LimaT World</span><span>Your Vision, Our Digital Innovation.</span></div>
   </footer>
-  <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-    <svg data-theme-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8 8.8 8.8 0 1 0 20.2 15.2Z"/></svg>
-    <svg data-theme-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-    <span data-theme-label>Dark mode</span>
-  </button>
   <script src="nishana/modules.js"></script>
+  <script src="form-handler.js"></script>
 </body>
 </html>

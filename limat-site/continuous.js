@@ -16,8 +16,6 @@
       if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    var themeToggle = document.querySelector('.theme-toggle');
-    if (themeToggle) themeToggle.hidden = current.id === 'home' || current.id === 'contact';
   }
   function schedule() {
     if (!scheduled) { scheduled = true; requestAnimationFrame(update); }

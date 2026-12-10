@@ -25,6 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 
+  <script>try { if (localStorage.getItem('limat-world-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (error) {}</script>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="contact-footer.css">
@@ -46,7 +47,13 @@
         <a class="bt nav-cta" href="contact.html#enquiry">Let&rsquo;s Talk</a>
       </nav>
       <a class="bt" href="contact.html#enquiry">Let’s Talk</a>
-      <button class="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <span class="theme-toggle-track" aria-hidden="true">
+    <span class="theme-toggle-thumb"></span>
+    <svg class="theme-icon theme-icon-sun" data-theme-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg class="theme-icon theme-icon-moon" data-theme-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8 8.8 8.8 0 1 0 20.2 15.2Z"/></svg>
+  </span>
+</button>      <button class="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="#173765" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
@@ -54,25 +61,68 @@
 <main id="main">
 <section class="contact-hero"><div class="w"><div class="ey">Contact LimaT World</div><h1>Let&rsquo;s Build Something Together</h1><p>Tell us about your project or ask for a quote. We&rsquo;d love to hear from you.</p></div></section>
 <div class="w contact-layout">
-<figure class="contact-image"><img src="banners/contact_image.png" alt="LimaT World contact illustration with the message Get in Touch"></figure>
-<section class="contact-panel" aria-labelledby="enquiry-heading" id="enquiry" tabindex="-1">
+<section class="contact-panel enquiry-panel" aria-labelledby="enquiry-heading" id="enquiry" tabindex="-1">
 <h2 class="ul" id="enquiry-heading">Send an Enquiry</h2>
-<p class="form-note">Name, Email and Message are required.</p>
-<p class="form-notice">Online submission is currently unavailable. Please email <a href="mailto:limatworldweb@gmail.com">limatworldweb@gmail.com</a>.</p>
-<form id="enquiry-form">
+<p class="form-note">Fields marked * are required.</p>
+<form id="enquiry-form" data-form="contact" novalidate>
+<input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 <div class="form-grid">
-<div class="form-field"><label for="name">Name (required)</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></div>
-<div class="form-field"><label for="email">Email (required)</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="field-error" id="email-error"></span></div>
-<div class="form-field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"  aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></div>
-<div class="form-field"><label for="service">Service Interested In (optional)</label><select id="service" name="service"><option value="">Select a service</option><option>Web Development</option><option>Mobile Apps</option><option>Custom Software</option><option>Other / Not sure yet</option></select></div>
-<div class="form-field form-wide"><label for="message">Message (required)</label><textarea id="message" name="message" rows="6" required aria-describedby="message-error"></textarea><span class="field-error" id="message-error"></span></div>
+<div class="form-field"><label for="name">Name <span class="required-marker" aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></div>
+<div class="form-field"><label for="email">Email <span class="required-marker" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error"><span class="field-error" id="email-error"></span></div>
+<div class="form-field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="24" title="Enter a valid phone number, or leave this field blank." aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></div>
+<div class="form-field"><label for="service">Service Interested In</label><select id="service" name="service"><option value="">Select a service</option><option>Web Development</option><option>Mobile Apps</option><option>Custom Software</option><option>Other / Not sure yet</option></select></div>
+<div class="form-field form-wide"><label for="message">Message</label><textarea id="message" name="message" rows="6"></textarea></div>
 </div>
-<p id="enquiry-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
-<button class="bt" id="send-enquiry" type="submit" disabled>Send Enquiry</button>
-<noscript><p>Please email us directly. Online submission is unavailable.</p></noscript>
-</form></section>
+<p id="enquiry-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+<button class="bt" id="send-enquiry" type="submit">Send Enquiry</button>
+</form>
+</section>
+<aside class="contact-panel contact-info-panel" aria-label="Contact information">
+  <section class="what-to-expect" aria-labelledby="expect-heading">
+    <h2 class="ul" id="expect-heading">What to Expect</h2>
+    <p class="contact-info-intro">We&rsquo;re here to understand your goals, answer your questions, and help you find the right digital solution for your business.</p>
+    <div class="expectation-grid">
+      <article class="expectation-card">
+        <span class="expectation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13h6l-.5 9 9.5-12h-6z"/></svg></span>
+        <h3>Response Time</h3>
+        <p>We&rsquo;ll reply during business hours.</p>
+      </article>
+      <article class="expectation-card">
+        <span class="expectation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+        <h3>Project Guidance</h3>
+        <p>Tell us about your goals, and we&rsquo;ll suggest the next steps.</p>
+      </article>
+      <article class="expectation-card">
+        <span class="expectation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 2v-5.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg></span>
+        <h3>Contact Options</h3>
+        <p>Reach us by email, phone, or social media.</p>
+      </article>
+    </div>
+  </section>
+  <section class="contact-details-section" aria-labelledby="contact-details-heading">
+    <h2 class="ul" id="contact-details-heading">Contact Details</h2>
+    <div class="contact-detail-grid">
+      <a class="contact-detail" href="mailto:limatworldweb@gmail.com">
+        <span class="contact-detail-icon"><img src="icons/mail.svg" width="24" height="24" alt=""></span>
+        <span><strong>Email</strong><span class="contact-detail-value">limatworldweb@gmail.com</span></span>
+      </a>
+      <a class="contact-detail" href="tel:+94776668902">
+        <span class="contact-detail-icon"><img src="icons/phone-call.svg" width="24" height="24" alt=""></span>
+        <span><strong>Phone</strong><span class="contact-detail-value">077 666 8902</span></span>
+      </a>
+      <div class="contact-detail">
+        <span class="contact-detail-icon"><img src="icons/location.svg" width="24" height="24" alt=""></span>
+        <span><strong>Office Location</strong><a class="contact-detail-value" href="https://share.google/LtdHjon65BYCEO0QK" target="_blank" rel="noopener noreferrer">View on Google Maps</a></span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <span><strong>Working Hours</strong><span class="contact-detail-value">9:00 AM – 6:00 PM</span></span>
+      </div>
+    </div>
+  </section>
+</aside>
 </div>
-<section class="gl dk contact-cta"><div class="w"><div class="box one"><div class="tx"><h2>Let’s Talk</h2><p>Tell us about your project.</p><a class="bt" href="#enquiry">Send an Enquiry</a></div></div></div></section>
+<section class="gl dk contact-cta"><div class="w"><div class="box one"><div class="contact-cta-copy"><div class="contact-cta-eyebrow"><span aria-hidden="true"></span>Get in Touch</div><h2>Let&rsquo;s <span>Talk</span></h2><p>Have a project in mind? We&rsquo;d love to hear from you. Let&rsquo;s discuss how LimaT World can turn your ideas into real solutions.</p><div class="contact-cta-features"><div class="contact-cta-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3 4 14h7l-1 7 10-12h-7l1-6Z"/></svg><strong>Project<br>Consultation</strong></div><div class="contact-cta-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 21l9-5 9 5-9-18Z"/><path d="M12 3v13"/></svg><strong>Quick<br>Response</strong></div><div class="contact-cta-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12 2.5 2.5a2 2 0 0 0 2.8 0l4-4a2 2 0 0 0-2.8-2.8l-1 1"/><path d="m16 12-2.5-2.5a2 2 0 0 0-2.8 0l-4 4a2 2 0 0 0 2.8 2.8l1-1"/><path d="m3 10 3-3 3 2M21 14l-3 3-3-2"/></svg><strong>Reliable<br>Support</strong></div></div><a class="bt" href="#enquiry">Send an Enquiry <span aria-hidden="true">→</span></a></div></div></div></section>
 </main><footer class="fo contact-footer" id="reach-us">
     <div class="fo-nav">
       <div class="w">
@@ -101,7 +151,6 @@
               <span class="reach-icon"><img src="icons/location.svg" width="24" height="24" alt=""></span>
               <span><span class="reach-label">Office location</span>Kilinochchi, Sri Lanka</span>
             </div>
-            <a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kilinochchi%2C%20Sri%20Lanka">Open in Google Maps</a>
           </address>
         </section>
         <section class="footer-follow" aria-labelledby="follow-us-heading">
@@ -124,10 +173,12 @@
       </div>
     </div>
     <div class="w footer-bottom">
-      <span>Â© <span id="year">2026</span> LimaT World</span>
+      <span>&copy; <span id="year">2026</span> LimaT World</span>
       <span>Your Vision, Our Digital Innovation.</span>
     </div>
   </footer>
 <script src="script.js"></script>
+<script src="nishana/modules.js"></script>
+<script src="form-handler.js"></script>
 </body>
 </html>

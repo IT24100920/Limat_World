@@ -6,7 +6,9 @@
   'use strict';
 
   // The continuous homepage already uses the Home/Contact navigation handler.
-  var header = document.body.classList.contains('continuous-page') ? null : document.querySelector('.nv');
+  var hasSharedMenuHandler = document.body.classList.contains('continuous-page') ||
+    document.body.classList.contains('home-page') || document.body.classList.contains('contact-page');
+  var header = hasSharedMenuHandler ? null : document.querySelector('.nv');
   var button = header ? header.querySelector('.mb') : null;
   var nav = header ? header.querySelector('nav') : null;
 
@@ -107,25 +109,43 @@
   }
 
   // Theme control is independent from the existing navigation and form handlers.
+  function ensureDarkLogoFilter() {
+    if (document.getElementById('limat-dark-logo-filter')) return;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.id = 'limat-dark-logo-filter';
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+    var filter = document.createElementNS('http://www.w3.org/2000/svg', 'filter');
+    filter.id = 'limat-dark-logo';
+    filter.setAttribute('color-interpolation-filters', 'sRGB');
+    var matrix = document.createElementNS('http://www.w3.org/2000/svg', 'feColorMatrix');
+    matrix.setAttribute('type', 'matrix');
+    matrix.setAttribute('values', '0 0 0 0 1 -1 1 0 0 1 -1 0 1 0 1 0 0 0 1 0');
+    filter.appendChild(matrix);
+    svg.appendChild(filter);
+    document.body.insertBefore(svg, document.body.firstChild);
+  }
+
   function initThemeToggle() {
     var root = document.documentElement;
     var toggle = document.querySelector('.theme-toggle');
     if (!toggle) return;
+    ensureDarkLogoFilter();
 
     var label = toggle.querySelector('[data-theme-label]');
-    var moon = toggle.querySelector('[data-theme-moon]');
-    var sun = toggle.querySelector('[data-theme-sun]');
 
     function setTheme(dark, persist) {
       root.setAttribute('data-theme', dark ? 'dark' : 'light');
       document.querySelectorAll('.nishana-design').forEach(function (section) {
         section.setAttribute('data-theme', dark ? 'dark' : 'light');
       });
+      document.querySelectorAll('.thulaxshi-design').forEach(function (section) {
+        section.setAttribute('data-theme', dark ? 'dark' : 'light');
+      });
       toggle.setAttribute('aria-pressed', String(dark));
       toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
       if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
-      if (moon) moon.hidden = dark;
-      if (sun) sun.hidden = !dark;
       if (persist) {
         try { localStorage.setItem('limat-world-theme', dark ? 'dark' : 'light'); } catch (error) {}
       }
@@ -190,6 +210,8 @@
   function initCareerForm() {
     var form = document.querySelector('.career-form');
     if (!form) return;
+    // The shared form handler submits forms marked with data-form.
+    if (form.hasAttribute('data-form')) return;
     var status = form.querySelector('[data-form-status]');
     var submit = form.querySelector('[type="submit"]');
     var notice = form.querySelector('.form-notice');

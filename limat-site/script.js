@@ -100,7 +100,7 @@
 
   // W-D4-A: validate locally; never imply delivery without a configured provider.
   var enquiry = document.getElementById('enquiry-form');
-  if (enquiry) {
+  if (enquiry && !enquiry.hasAttribute('data-form')) {
     enquiry.noValidate = true;
     document.getElementById('send-enquiry').disabled = false;
     var requiredFields = ['name', 'email', 'message'];
