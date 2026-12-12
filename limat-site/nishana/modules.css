@@ -694,3 +694,111 @@ html[data-theme="dark"] .theme-toggle { border-color: #314a66; background: #1726
   .theme-toggle { transition: none; }
   .theme-toggle-thumb { transition: none; }
 }
+
+/* Keep the theme switch grouped with the mobile menu controls. */
+@media (max-width: 900px) {
+  .nv > .w > .theme-toggle { order: 1; margin-left: auto; height: 44px; min-height: 44px; }
+  .nv > .w > .theme-toggle .theme-toggle-thumb { top: 3px; }
+  .nv > .w > .mb { order: 2; display: grid; min-width: 44px; min-height: 44px; margin-left: 0; place-items: center; }
+}
+
+/* Shared page scale: the Home page defines the common container and header rhythm. */
+html { scrollbar-gutter: stable; }
+.w,
+.home-page .w { max-width: 1280px; margin-left: auto; margin-right: auto; padding-left: clamp(20px,4.5vw,64px); padding-right: clamp(20px,4.5vw,64px); }
+.nv .w { gap: 24px; padding-top: 14px; padding-bottom: 14px; }
+.nv nav { gap: 20px; font-size: 15px; }
+.nv > .w > .bt { min-height: 48px; padding: 13px 25px; border-radius: 12px; font-size: 15px; }
+h1 { font-size: clamp(34px,4.2vw,58px); line-height: 1.12; }
+h2 { font-size: clamp(28px,3vw,38px); line-height: 1.25; }
+p { font-size: 16px; line-height: 1.75; }
+@media (min-width: 901px) and (max-width: 1150px) {
+  .nv .w { gap: 16px; padding: 14px 24px; }
+  .nv .lg img { width: 125px; }
+  .nv nav { gap: 12px; font-size: 14px; }
+  .nv > .w > .bt { padding: 10px 16px; }
+}
+@media (max-width: 900px) {
+  .w, .home-page .w { padding-left: 24px; padding-right: 24px; }
+  .nv .w { gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+  .nv .lg img { width: 122px; }
+}
+@media (max-width: 480px) {
+  .w, .home-page .w { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Shared sizing for the main pages: keep their frame and primary intro scale aligned. */
+html, body { max-width: 100%; }
+html { scrollbar-gutter: stable; }
+.nv { min-height: 96px; }
+.nv > .w { min-height: 96px; padding-top: 0; padding-bottom: 0; }
+.nv .lg { flex: 0 0 auto; }
+.nv .lg img { width: 140px; }
+.nv nav { flex: 0 1 auto; align-items: center; gap: 20px; font-size: 15px; }
+.nv > .w > .bt { flex: 0 0 auto; min-height: 48px; padding: 13px 25px; }
+main > .about-hero > .w,
+main > .services-hero > .w,
+main > .portfolio-hero > .w,
+main > .careers-hero > .w {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+main > .about-hero > .w { min-height: 0; }
+main > section#about.about-hero > .w {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  min-height: 0;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+main > .about-hero h1,
+main > .services-hero h1,
+main > .portfolio-hero h1,
+main > .careers-hero h1 { font-size: clamp(34px, 4.2vw, 58px); line-height: 1.12; }
+
+@media (min-width: 901px) and (max-width: 1150px) {
+  .nv, .nv > .w { min-height: 88px; }
+  .nv .lg img { width: 125px; }
+  .nv nav { gap: 12px; font-size: 14px; }
+  .nv > .w > .bt { padding: 10px 16px; }
+}
+@media (max-width: 900px) {
+  .nv, .nv > .w { min-height: 78px; }
+  .nv > .w { padding-top: 0; padding-bottom: 0; }
+  .nv .lg img { width: 122px; }
+  .nv nav { align-items: stretch; }
+  main > .about-hero > .w,
+  main > .services-hero > .w,
+  main > .portfolio-hero > .w,
+  main > .careers-hero > .w {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  main > .about-hero > .w { min-height: 0; }
+  main > section#about.about-hero > .w {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+@media (max-width: 600px) {
+  main > .about-hero > .w,
+  main > .services-hero > .w,
+  main > .portfolio-hero > .w,
+  main > .careers-hero > .w {
+    gap: 28px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  main > section#about.about-hero > .w { gap: 28px; padding-top: 40px; padding-bottom: 40px; }
+  main > .about-hero h1,
+  main > .services-hero h1,
+  main > .portfolio-hero h1,
+  main > .careers-hero h1 { font-size: clamp(32px, 8vw, 40px); }
+}
