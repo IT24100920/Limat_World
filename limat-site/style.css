@@ -883,9 +883,9 @@ body.contact-page .gl.dk.contact-cta .box.one { display: block; overflow: visibl
 }
 
 /* Home page final callout matching the supplied reference. */
-.home-page .home-final-cta { margin: 0; padding: 0 0 70px; background: #fff; }
+.home-page .home-final-cta { margin: 0; padding: 32px 0 70px; background: #fff; }
 .home-page .home-final-cta > .w { max-width: 1558px; padding: 0 54px; }
-.home-page .home-final-cta .box { display: block; min-height: 252px; border-radius: 0 0 32px 32px; box-shadow: none; }
+.home-page .home-final-cta .box { display: block; min-height: 252px; border-radius: 32px; box-shadow: none; }
 .home-page .home-final-cta .tx { padding: 8px 54px 48px; }
 .home-page .home-final-cta h2 { margin: 0; color: #fff; font-size: 40px; line-height: 1.2; letter-spacing: -.02em; }
 .home-page .home-final-cta p { max-width: 42em; margin: 20px 0 30px; color: #cfe0f5; font-size: 20px; line-height: 1.5; }
@@ -896,7 +896,7 @@ body.contact-page .gl.dk.contact-cta .box.one { display: block; overflow: visibl
 @media (max-width: 900px) {
   .home-page .home-final-cta { padding-bottom: 44px; }
   .home-page .home-final-cta > .w { max-width: none; padding: 0 20px; }
-  .home-page .home-final-cta .box { min-height: 0; border-radius: 0 0 24px 24px; }
+  .home-page .home-final-cta .box { min-height: 0; border-radius: 24px; }
   .home-page .home-final-cta .tx { padding: 28px 26px 34px; }
   .home-page .home-final-cta h2 { font-size: clamp(28px,5vw,36px); }
   .home-page .home-final-cta p { margin: 16px 0 24px; font-size: 17px; }
@@ -1013,4 +1013,71 @@ main > .contact-hero h1 { font-size: clamp(34px, 4.2vw, 58px); line-height: 1.12
   main > .portfolio-hero h1,
   main > .careers-hero h1,
   main > .contact-hero h1 { font-size: clamp(32px, 8vw, 40px); }
+}
+
+/* Keep the Home brand badges and final callout visually separate on mobile. */
+@media (max-width: 600px) {
+  .home-page main > .qb { padding: 40px 0 24px; }
+  .home-page main > .home-final-cta {
+    position: relative;
+    margin: 0;
+    padding: 28px 0 32px;
+  }
+  .home-page main > .home-final-cta > .w {
+    width: 100%;
+    max-width: 1280px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .home-page main > .home-final-cta .box {
+    width: 100%;
+    min-height: 0;
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(23, 55, 101, .12);
+  }
+  .home-page main > .home-final-cta .tx { padding: 26px 24px 30px; }
+  html[data-theme="dark"] .home-page main > .home-final-cta { background: #0b1522; }
+}
+
+/* Keep the Home footer on the same shared layout metrics as the other pages. */
+.home-page .site-footer .site-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,1.25fr) minmax(0,.75fr);
+  gap: clamp(24px,3vw,40px);
+  align-items: start;
+  padding: 44px 24px 36px;
+}
+.home-page .site-footer .footer-services ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-page .site-footer .footer-services li { margin: 0; padding: 0; }
+.home-page .site-footer .footer-services a { display: block; min-height: 0; line-height: 1.5; }
+.home-page .site-footer .footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+}
+.home-page .site-footer .footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+@media (max-width: 960px) {
+  .home-page .site-footer .site-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 24px; padding: 34px 24px 28px; }
+}
+@media (max-width: 600px) {
+  .home-page .site-footer .site-footer-grid { gap: 22px 18px; padding: 28px 20px 24px; }
+  .home-page .site-footer .footer-bottom { grid-template-columns: minmax(0,1fr); justify-items: center; gap: 8px; padding: 14px 20px; text-align: center; font-size: 12px; }
+  .home-page .site-footer .footer-tagline,
+  .home-page .site-footer .footer-top { justify-self: center; }
+}
+@media (max-width: 420px) {
+  .home-page .site-footer .site-footer-grid { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 26px 20px 22px; }
 }

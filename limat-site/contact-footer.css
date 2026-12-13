@@ -23,6 +23,7 @@
 .contact-detail-icon img, .contact-detail-icon svg { display: block; width: 24px; height: 24px; }
 .contact-info-panel .contact-detail strong { display: block; margin-bottom: 3px; color: var(--contact-navy); font-size: 14px; }
 .contact-detail-value { display: block; color: #405775; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.contact-info-panel .contact-detail:first-child .contact-detail-value { white-space: nowrap; overflow-wrap: normal; }
 .contact-info-panel a.contact-detail:hover .contact-detail-value,
 .contact-info-panel .contact-detail-value[href]:hover { color: #1d65a5; text-decoration: underline; text-underline-offset: 3px; }
 .contact-info-panel a.contact-detail:focus-visible,
