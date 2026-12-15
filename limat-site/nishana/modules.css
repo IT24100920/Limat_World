@@ -828,3 +828,43 @@ main > .careers-hero h1 { font-size: clamp(34px, 4.2vw, 58px); line-height: 1.12
     object-fit: contain;
   }
 }
+
+
+/* NEWTOZ launched state and official site link. */
+.status-badge.launched { border-color: #b7dfc4; background: #edf8f0; color: #22643a; }
+html[data-theme="dark"] .status-badge.launched { border-color: #39734d; background: #163624; color: #b9f0c7; }
+.newtoz-website-link { display: inline-flex; align-items: center; gap: 6px; color: #285986; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.newtoz-website-link:hover { color: #17436c; }
+.newtoz-website-link svg { width: 14px; height: 14px; flex: none; }
+html[data-theme="dark"] .newtoz-website-link { color: #a9d8ff; }
+html[data-theme="dark"] .newtoz-website-link:hover { color: #d2ebff; }
+
+/* Keep the Careers Areas details on one desktop line, with a narrower tablet adjustment. */
+.internship-details .ticks li.internship-areas { flex-wrap: nowrap; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap; }
+.internship-areas .internship-area-list { min-width: 0; white-space: nowrap; }
+.internship-areas .placeholder { flex: none; white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1150px) {
+  .internships-layout { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 24px; }
+  .internship-details .ticks li.internship-areas { gap: 6px; font-size: 13px; }
+  .internship-areas .placeholder { padding-inline: 5px; font-size: 11px; }
+}
+@media (max-width: 900px) {
+  .internship-details .ticks li.internship-areas { flex-wrap: wrap; white-space: normal; }
+  .internship-areas .internship-area-list { white-space: normal; }
+}
+
+/* Keep the GRIDKEY browser preview centred and fully contained on mobile only. */
+@media (max-width: 600px) {
+  #gridkey > .w,
+  #gridkey .newtoz-featured-card,
+  #gridkey .product-visual,
+  #gridkey .browser-frame { width: 100%; min-width: 0; max-width: 100%; margin-inline: auto; }
+  #gridkey .newtoz-featured-card { grid-template-columns: minmax(0, 1fr); }
+  #gridkey .browser-bar, #gridkey .browser-address { width: 100%; min-width: 0; }
+  #gridkey .browser-frame picture, #gridkey .browser-frame img { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; }
+}
+
+/* Static page content uses an arrow; controls retain their expected cursor. */
+body { cursor: default; }
+a[href], button:not(:disabled), summary, select:not(:disabled), input[type="checkbox"], input[type="radio"], [role="button"] { cursor: pointer; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="hidden"]), textarea, [contenteditable="true"], [role="textbox"] { cursor: text; }

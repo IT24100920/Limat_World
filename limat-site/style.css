@@ -1081,3 +1081,12 @@ main > .contact-hero h1 { font-size: clamp(34px, 4.2vw, 58px); line-height: 1.12
 @media (max-width: 420px) {
   .home-page .site-footer .site-footer-grid { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 26px 20px 22px; }
 }
+
+
+/* Match the Home final CTA outer section to the dark page background. */
+html[data-theme="dark"] .home-page main > .home-final-cta { background: #0b1421; transition: background-color .25s ease; }
+
+/* Static page content uses an arrow; controls retain their expected cursor. */
+body { cursor: default; }
+a[href], button:not(:disabled), summary, select:not(:disabled), input[type="checkbox"], input[type="radio"], [role="button"] { cursor: pointer; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="hidden"]), textarea, [contenteditable="true"], [role="textbox"] { cursor: text; }
