@@ -1,0 +1,42 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+.next/
+coverage/
+# Environment and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+.aws/
+.ssh/
+# Logs, caches and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*~
+.cache/
+.parcel-cache/
+.turbo/
+.tmp/
+tmp/
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.vs/
+*.swp
+*.swo
+# Archives and redundant legacy documentation
+*.zip
+*.7z
+*.rar
+limat-site/README.txt
