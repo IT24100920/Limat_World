@@ -1,51 +1,75 @@
-# LimaT World
+﻿# LimaT World
 
-Continuous scrolling website built with HTML, CSS and vanilla JavaScript. Home, About, Services, Portfolio, Careers, and Contact appear in that order, with a sticky navigation bar whose yellow underline follows the section in view.
+A multi-page company website built with HTML, CSS and vanilla JavaScript, with a Node.js email endpoint for Contact and Careers forms.
 
-## Run locally
+## Folder structure
 
-Run `node tools/preview.cjs` and open http://127.0.0.1:4173/. An optional port can be supplied, for example `node tools/preview.cjs 4174`. No installation or build step is required. Google Fonts requires an internet connection.
+```text
+limat-site/                 Website and deployment root
+  index.html                Home page; edit this file directly
+  about.html                Company information
+  services.html             Services
+  portfolio.html            Product overview
+  careers.html              Careers and application form
+  contact.html              Contact and enquiry form
+  newtoz.html               Product pages
+  distroz.html
+  rootoz.html
+  gridkey.html
+  favicon.ico               Default browser icon
+  assets/
+    css/                    Page styles and shared footer styles
+    js/                     Navigation, themes and form handling
+    banners/                Used banner and social-sharing images
+    favicon/                Manifest and app icons
+    icons/                  Used SVG icons
+    images/                 Team and product images
+    logo/                   Used logo sizes
+  api/send-form.js           Serverless form email endpoint
+  package.json              Backend dependencies
+  .env.example              Environment variable names and placeholders
+tools/
+  preview.cjs               Local static preview server
+  check-site.cjs            Local link and asset validation
+.gitignore
+README.md
+```
 
-## Publish folder
+## Local preview
 
-Publish **`limat-site/`**, with its `index.html` at the web root. Include all subfolders. The repository-root HTML files are Nishana's merge sources, not the final public website.
+From the repository root, run:
 
-## Project files
+```sh
+node tools/preview.cjs
+```
 
-- `limat-site/index.html`: generated continuous public page. Home and Contact retain Thulaxshi's designs; the four middle sections retain Nishana's designs.
-- `tools/sources/home.html`: preserved Home source. `limat-site/contact.html` supplies the Contact section.
-- `limat-site/about.html`, `services.html`, `portfolio.html`, and `careers.html`: Nishana's designs, using `nishana/modules.css`, `nishana/modules.js`, and the asset folders under `nishana/`.
-- The branches' `style.css` and `script.js` differ and must not overwrite each other. Nishana's four selected pages actually load `modules.css` and `modules.js`; their complete dependency tree is isolated under `nishana/`.
-- On the public homepage, navigation, footer links, and calls to action scroll to section anchors. Every Let's Talk action opens `#enquiry` within Contact. The standalone page URLs remain available.
-- `continuous.js` tracks the section under the sticky header and updates `aria-current="location"`. `continuous.css` handles shared navigation and section offsets.
-- `continuous-designs.css` scopes each original stylesheet to its matching design, keeping Home/Contact and Nishana styles separate within the same document.
-- Rebuild the public page and scoped styles with `node tools/build-continuous.cjs` after changing the source pages or stylesheets. Generated files are checked in, so publishing needs no build step.
-- Only the About portion of the original combined About page is included; Services, Portfolio, and Careers each appear once using their dedicated source pages.
+Open http://127.0.0.1:4173/. An optional port can be supplied, for example `node tools/preview.cjs 4174`. No installation or build step is needed for the static preview. Google Fonts requires internet access.
 
-## Validation
+The preview server does not execute the form API. To test email delivery, use a serverless development environment configured for `api/send-form.js` with the backend dependencies installed and the environment variables from `.env.example` supplied.
 
-Run `node --check limat-site/script.js`, `node --check limat-site/nishana/modules.js`, and `node --check tools/preview.cjs` to check JavaScript syntax.
+## Editing and validation
 
-Continuous-page verification (local Chrome, desktop and mobile):
+Edit the HTML pages in `limat-site/` directly. There is no generated homepage or build step. Keep styles in `assets/css/`, browser scripts in `assets/js/`, and images in the appropriate asset folder. Home and Contact use `style.css`; the other pages use `modules.css`. Both stylesheets are required.
 
-- All six section links scroll to the correct section, and the yellow underline follows navigation clicks and manual scrolling in both directions.
-- Mobile menu closes after navigation. Let's Talk scrolls directly to the enquiry form and highlights Contact.
-- All IDs are unique; Careers and Contact validation errors remain separate. Internal anchors, loaded images, theme controls, and browser console checks passed.
+HTML asset paths are relative to the page, such as `assets/images/home-hero.webp`. CSS image paths are relative to the stylesheet, such as `../banners/contact-cta-bg.png`. Use lowercase, hyphenated names for new files.
 
-Earlier standalone-page integration verification (9 December 2026, local Chrome):
+After moving or adding files, run:
 
-- All six pages loaded at 1440px, 901px, and 390px with no horizontal overflow or missing images.
-- All 72 desktop/mobile page-to-page navigation clicks passed. Menu open/close, Escape, current-page indicators, footer destinations, and enquiry CTAs were checked.
-- All 25 unique internal links/fragments and 265 local file references passed, including responsive images, styles/scripts, social images, and manifest icons.
-- No JavaScript or console errors and no HTTP error responses were observed. One image request was canceled while navigating; its image loaded successfully in the page checks.
-- Contact and Careers validation passed; valid input correctly reports that delivery is unavailable. Contact input remains intact.
-- Theme toggles and persistence, Careers FAQ, homepage lazy image/back-to-top, and hidden unconfigured NEWTOZ links passed.
-- The original map short link led to Google Search's anti-bot screen. Its replacement opened the Kilinochchi map successfully.
+```sh
+node tools/check-site.cjs
+```
 
-## Known limitations
+This checks all HTML pages, local links, responsive images, social images, CSS URLs, manifest icons and path capitalization. Use `node tools/check-site.cjs --unused` to list assets without static references; review dynamic usage before removing any.
 
-- Contact validates required fields and email addresses, retains input, and reports that nothing was sent. Configure a submission provider before enabling delivery. The existing email and phone links remain available.
-- Contact's Find Us panel links directly to Google Maps for Kilinochchi, Sri Lanka; it does not embed a map. Confirm an exact office address or place pin before making the destination more specific.
-- Careers requires a confirmed careers email or application endpoint before applications can be sent. Open positions are currently empty.
-- NEWTOZ's external visit link stays hidden until its confirmed URL is supplied in `data-newtoz-url`.
-- Social-sharing image metadata should use the final absolute HTTPS URL after the hosting domain is chosen.
+## Deployment
+
+Keep **`limat-site/` as the hosting project root**. Existing page URLs are unchanged. Deploy its HTML pages and `assets/` together; the repository root contains development tools and documentation only.
+
+A static host can display the website but cannot execute `api/send-form.js`. Form delivery needs a compatible Node.js serverless host, the dependencies in `limat-site/package.json`, and `SMTP_USER`, `SMTP_PASS` and `MAIL_TO` configured in the host's environment settings. Never publish real environment files or credentials.
+
+## Repository maintenance
+
+- Keep one current copy of each page and shared asset. Older versions remain available in Git history.
+- Do not commit `node_modules/`, `.tmp/`, build output, editor settings, credentials or local backups; `.gitignore` excludes them.
+- The cleanup removes obsolete root-level merge sources, duplicate asset trees, unused images and the retired continuous-page files. The former `nishana/` assets are consolidated under `assets/`, with references updated.
+- This checkout is based on `Dev`. The remote `main` branch contained only a README when inspected; publishing or merging into another branch is a separate step.
